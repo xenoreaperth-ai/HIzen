@@ -1053,6 +1053,23 @@
             }
         }
 
+
+        /* Disable selecting and copying page text */
+        html.hizen-disable-copy,
+        html.hizen-disable-copy body,
+        html.hizen-disable-copy body * {
+            -webkit-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+        }
+
+        /* Keep form controls usable */
+        html.hizen-disable-copy input,
+        html.hizen-disable-copy textarea {
+            -webkit-user-select: text !important;
+            user-select: text !important;
+        }
+
 </style>
 </head>
 
@@ -1279,6 +1296,21 @@
                 document.body.appendChild(ripple);
                 ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
             }, true);
+        })();
+    </script>
+
+
+    <script id="hizen-disable-copy">
+        (() => {
+            const blockCopy = (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+            };
+
+            document.documentElement.classList.add("hizen-disable-copy");
+            ["copy", "cut", "contextmenu", "selectstart", "dragstart"].forEach((eventName) => {
+                document.addEventListener(eventName, blockCopy, true);
+            });
         })();
     </script>
 
