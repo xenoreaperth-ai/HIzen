@@ -996,6 +996,30 @@
             transform: none !important;
         }
 
+
+        /* Disable click/star visual effects */
+        a, button, [role="button"], .card, .theme-toggle, .back-home, .button {
+            -webkit-tap-highlight-color: transparent !important;
+        }
+
+        a:active, button:active, [role="button"]:active, .card:active,
+        .theme-toggle:active, .back-home:active, .button:active,
+        a:active::before, a:active::after,
+        button:active::before, button:active::after,
+        [role="button"]:active::before, [role="button"]:active::after,
+        .card:active::before, .card:active::after,
+        .theme-toggle:active::before, .theme-toggle:active::after,
+        .back-home:active::before, .back-home:active::after,
+        .button:active::before, .button:active::after {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+            box-shadow: none !important;
+            filter: none !important;
+            outline: none !important;
+            background-image: none !important;
+        }
+
     </style>
 </head>
 
@@ -1209,35 +1233,3 @@
     </script>
 </body>
 </html>
-
-/* Disable visual feedback when clicking interactive elements */
-a,
-button,
-[role="button"],
-.card,
-.theme-toggle,
-.back-home,
-.button {
-    -webkit-tap-highlight-color: transparent !important;
-}
-
-a:active,
-button:active,
-[role="button"]:active,
-.card:active,
-.theme-toggle:active,
-.back-home:active,
-.button:active,
-a:active::before,
-a:active::after,
-button:active::before,
-button:active::after,
-.card:active::before,
-.card:active::after {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
-    box-shadow: none !important;
-    filter: none !important;
-    outline: none !important;
-}
