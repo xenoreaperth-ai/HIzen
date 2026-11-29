@@ -946,6 +946,26 @@
             -webkit-text-fill-color: #000000 !important;
         }
 
+
+
+        /* Apply the animated RGB gradient directly to the clock digits */
+        .live-clock {
+            background: none !important;
+            -webkit-text-fill-color: initial;
+            color: inherit;
+        }
+
+        .live-clock .clock-digits {
+            display: inline-block;
+            color: #ff3030;
+            background: linear-gradient(90deg, #ff3030, #ff9d00, #ffee00, #39e65c, #00d9ff, #356bff, #b84dff, #ff3030);
+            background-size: 300% auto;
+            background-position: 0% center;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: clockColorFlow 5s linear infinite;
+        }
 </style>
 </head>
 
@@ -1159,13 +1179,15 @@
             if (!clock) return;
 
             const updateClock = () => {
-                clock.textContent = new Intl.DateTimeFormat("th-TH", {
+                const time = new Intl.DateTimeFormat("th-TH", {
                     timeZone: "Asia/Bangkok",
                     hour: "2-digit",
                     minute: "2-digit",
                     second: "2-digit",
                     hour12: false
                 }).format(new Date());
+
+                clock.innerHTML = '<span class="clock-digits">' + time + '</span>';
             };
 
             updateClock();
