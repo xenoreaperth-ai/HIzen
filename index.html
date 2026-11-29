@@ -134,6 +134,19 @@
             color: #12e3ff;
         }
 
+        /* Animated cyan-to-blue gradient for HIZEN only */
+        h1 .hizen-gradient {
+            color: #12e3ff;
+            background: linear-gradient(110deg, #12e3ff 0%, #168bff 22%, #0755d9 38%, #12e3ff 52%, #168bff 72%, #12e3ff 100%);
+            background-size: 250% auto;
+            background-position: 0% center;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: clockColorFlow 4s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(18, 150, 255, 0.12));
+        }
+
         .description {
             color: #999999;
             font-size: 19px;
@@ -873,7 +886,7 @@
         <div class="tag">WELCOME TO MY PROFILE</div>
 
         <h1>
-            HIZEN<br>
+            <span class="hizen-gradient">HIZEN</span><br>
             <span>WAB</span>
         </h1>
 
