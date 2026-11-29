@@ -279,6 +279,13 @@
             .card::before { animation-duration: 18s; }
         }
 
+        /* Keep the animated border running on external-link cards too */
+        .cards > a > .card::before {
+            animation: hizenBorderOrbit 5s linear infinite !important;
+            animation-play-state: running !important;
+            will-change: --hizen-border-angle;
+        }
+
         .card h3 {
             color: #12e3ff;
             font-size: 23px;
