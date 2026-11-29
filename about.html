@@ -867,6 +867,20 @@
             animation: clockColorFlow 4s linear infinite;
             filter: drop-shadow(0 0 8px rgba(18, 150, 255, 0.12));
         }
+
+        /* ME follows the active light/dark theme */
+        h1 .page-title-me {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            background: none !important;
+            animation: none !important;
+            filter: none !important;
+        }
+
+        body.light-theme h1 .page-title-me {
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+        }
 </style>
 </head>
 
@@ -891,7 +905,7 @@
 
         <h1>
              <span class="page-title-gradient">ABOUT</span><br>
-             <span>ME</span>
+             <span class="page-title-me">ME</span>
             
         </h1>
 
