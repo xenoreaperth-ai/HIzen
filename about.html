@@ -569,15 +569,18 @@
         /* Live clock beside the navigation, outside the glass tab */
         .header-actions {
             display: flex;
+            flex: 1;
             align-items: center;
+            justify-content: space-between;
             gap: 16px;
+            margin-left: 28px;
         }
 
         .live-clock {
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            color: #a7b0b5;
+            color: #12e3ff;
             font: 600 16px 'IBM Plex Sans Thai', sans-serif;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
@@ -595,7 +598,7 @@
         }
 
         body.light-theme .live-clock {
-            color: #52616b;
+            color: #078da8;
         }
 
         body.light-theme .live-clock::before {
@@ -606,7 +609,9 @@
         @media (max-width: 600px) {
             .header-actions {
                 width: 100%;
+                justify-content: space-between;
                 gap: 9px;
+                margin-left: 0;
             }
 
             .header-actions nav {
