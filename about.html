@@ -161,6 +161,64 @@
             box-shadow: 0 8px 25px rgba(18, 227, 255, 0.1);
         }
 
+        
+
+        /* Rotating cyan + silver RGB-style card border */
+        .card {
+            position: relative;
+            isolation: isolate;
+            border: 1px solid transparent;
+            background: #000000;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            padding: 1.5px;
+            border-radius: inherit;
+            background: conic-gradient(
+                from var(--hizen-border-angle, 0deg),
+                transparent 0deg,
+                #19dfff 45deg,
+                #e8f3ff 90deg,
+                #9ba9bb 125deg,
+                transparent 175deg,
+                transparent 250deg,
+                #19dfff 300deg,
+                transparent 360deg
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: hizenBorderOrbit 5s linear infinite;
+            z-index: 0;
+        }
+
+        .card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        @property --hizen-border-angle {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        @keyframes hizenBorderOrbit {
+            to { --hizen-border-angle: 360deg; }
+        }
+
+        .card:hover {
+            border-color: transparent;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card::before { animation-duration: 18s; }
+        }
+
         .card h3 {
             color: #12e3ff;
             font-size: 23px;
