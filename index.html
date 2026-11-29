@@ -1263,7 +1263,7 @@
             overlay.setAttribute("role", "dialog");
             overlay.setAttribute("aria-modal", "true");
             overlay.setAttribute("aria-label", "ขยายการ์ด");
-            overlay.innerHTML = '<div class="card-zoom-panel"><button class="card-zoom-close" type="button" aria-label="ปิด">×</button><div class="card-zoom-content"></div></div>';
+            overlay.innerHTML = '<button class="card-zoom-close" type="button" aria-label="ปิด">×</button><div class="card-zoom-panel"><div class="card-zoom-content"></div></div>';
             document.body.appendChild(overlay);
 
             const panel = overlay.querySelector(".card-zoom-panel");
