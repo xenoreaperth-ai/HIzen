@@ -220,6 +220,108 @@
                 min-height: 45vh;
             }
         }
+    
+        /* Theme switch */
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-left: 14px;
+            padding: 10px 15px;
+            border: 1px solid rgba(18, 227, 255, 0.28);
+            border-radius: 999px;
+            background: rgba(18, 227, 255, 0.08);
+            color: #12e3ff;
+            font: 600 14px 'Rajdhani', 'Noto Sans Thai', sans-serif;
+            cursor: pointer;
+            transition: 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(18, 227, 255, 0.16);
+            transform: translateY(-1px);
+        }
+
+        body.light-theme {
+            background: #f4f7fa;
+            color: #17212b;
+        }
+
+        body.light-theme header {
+            background: rgba(255, 255, 255, 0.84);
+            border-bottom-color: rgba(20, 40, 55, 0.12);
+        }
+
+        body.light-theme .logo,
+        body.light-theme .tag,
+        body.light-theme h1 span,
+        body.light-theme .section-title span,
+        body.light-theme .card h3 {
+            color: #078da8;
+        }
+
+        body.light-theme nav {
+            background: rgba(15, 40, 55, 0.045);
+            border-color: rgba(15, 40, 55, 0.12);
+        }
+
+        body.light-theme nav a {
+            color: #52616b;
+        }
+
+        body.light-theme nav a:hover {
+            color: #067f98;
+            background: rgba(7, 141, 168, 0.09);
+        }
+
+        body.light-theme nav a[aria-current="page"] {
+            color: #ffffff;
+            background: #078da8;
+            box-shadow: 0 4px 18px rgba(7, 141, 168, 0.18);
+        }
+
+        body.light-theme .description,
+        body.light-theme .card p {
+            color: #5d6972;
+        }
+
+        body.light-theme .card {
+            background: #ffffff;
+            border-color: #dce6eb;
+            box-shadow: 0 8px 28px rgba(25, 55, 70, 0.045);
+        }
+
+        body.light-theme .card:hover {
+            border-color: #078da8;
+            box-shadow: 0 10px 28px rgba(7, 141, 168, 0.12);
+        }
+
+        body.light-theme footer {
+            color: #77838b;
+            border-top-color: rgba(20, 40, 55, 0.12);
+        }
+
+        body.light-theme .button,
+        body.light-theme .back-home {
+            background: #078da8;
+            color: #ffffff;
+        }
+
+        body.light-theme .theme-toggle {
+            color: #067f98;
+            border-color: rgba(7, 141, 168, 0.25);
+            background: rgba(7, 141, 168, 0.08);
+        }
+
+        @media (max-width: 600px) {
+            .theme-toggle {
+                margin: 0;
+                padding: 8px 13px;
+            }
+        }
+
     </style>
 </head>
 
@@ -233,6 +335,7 @@
             <a href="about.html">เกี่ยวกับเรา</a>
             <a href="CONTACT.html" aria-current="page">ติดต่อเรา</a>
         </nav>
+        <button class="theme-toggle" type="button">☀ โหมดสว่าง</button>
     </header>
 
     <section class="hero">
@@ -295,6 +398,34 @@
     <footer>
         © 2026 HIZEN.COM ALL RIGHTS RESERVED.
     </footer>
+
+
+    <script>
+        (() => {
+            const key = "hizen-theme";
+            const savedTheme = localStorage.getItem(key);
+            const prefersLight = window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: light)").matches;
+            const initialTheme = savedTheme || (prefersLight ? "light" : "dark");
+
+            document.body.classList.toggle("light-theme", initialTheme === "light");
+
+            const toggle = document.querySelector(".theme-toggle");
+            const updateButton = () => {
+                const isLight = document.body.classList.contains("light-theme");
+                toggle.textContent = isLight ? "☾ โหมดมืด" : "☀ โหมดสว่าง";
+                toggle.setAttribute("aria-label", isLight ? "เปลี่ยนเป็นโหมดมืด" : "เปลี่ยนเป็นโหมดสว่าง");
+                toggle.setAttribute("aria-pressed", String(isLight));
+            };
+
+            updateButton();
+            toggle.addEventListener("click", () => {
+                const isLight = document.body.classList.toggle("light-theme");
+                localStorage.setItem(key, isLight ? "light" : "dark");
+                updateButton();
+            });
+        })();
+    </script>
 
 </body>
 </html>
