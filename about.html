@@ -26,11 +26,17 @@
         }
 
         header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 25px 9%;
-            border-bottom: 1px solid #202722;
+            padding: 18px 9%;
+            background: rgba(8, 11, 10, 0.82);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
         }
 
         .logo {
@@ -40,16 +46,45 @@
             color: #12e3ff;
         }
 
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.035);
+        }
+
         nav a {
-            color: #aaa;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            color: #a7b0b5;
             text-decoration: none;
-            margin-left: 25px;
-            font-size: 17px;
-            transition: 0.3s;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
         }
 
         nav a:hover {
             color: #12e3ff;
+            background: rgba(18, 227, 255, 0.09);
+            transform: translateY(-1px);
+        }
+
+        nav a[aria-current="page"] {
+            color: #080b0a;
+            background: #12e3ff;
+            box-shadow: 0 4px 18px rgba(18, 227, 255, 0.2);
+        }
+
+        nav a[aria-current="page"]:hover {
+            color: #080b0a;
+            background: #65efff;
         }
 
         .hero {
@@ -165,12 +200,20 @@
         @media (max-width: 600px) {
             header {
                 flex-direction: column;
-                gap: 20px;
+                gap: 16px;
+                padding: 16px 5%;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 2px;
             }
 
             nav a {
-                margin: 0 8px;
-                font-size: 15px;
+                flex: 1;
+                padding: 10px 8px;
+                font-size: 14px;
             }
 
             .hero {
@@ -190,9 +233,10 @@
     <header>
         <div class="logo">HIZEN.COM</div>
 
-        <nav>
+        <nav aria-label="เมนูหลัก">
             <a href="index.html">หน้าหลัก</a>
-            <a href="about.html">เกี่ยวกับเรา</a>
+            <a href="about.html" aria-current="page">เกี่ยวกับเรา</a>
+            <a href="CONTACT.html">ติดต่อเรา</a>
         </nav>
     </header>
 
