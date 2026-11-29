@@ -229,20 +229,21 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            margin-left: 14px;
+            margin: 0;
             padding: 10px 15px;
-            border: 1px solid rgba(18, 227, 255, 0.28);
+            border: 0;
             border-radius: 999px;
-            background: rgba(18, 227, 255, 0.08);
-            color: #12e3ff;
-            font: 600 14px 'Rajdhani', 'Noto Sans Thai', sans-serif;
+            background: transparent;
+            color: #a7b0b5;
+            font: 600 16px 'Rajdhani', 'Noto Sans Thai', sans-serif;
             cursor: pointer;
             transition: 0.25s ease;
             white-space: nowrap;
         }
 
         .theme-toggle:hover {
-            background: rgba(18, 227, 255, 0.16);
+            color: #12e3ff;
+            background: rgba(18, 227, 255, 0.09);
             transform: translateY(-1px);
         }
 
@@ -312,9 +313,12 @@
         }
 
         body.light-theme .theme-toggle {
+            color: #52616b;
+        }
+
+        body.light-theme .theme-toggle:hover {
             color: #067f98;
-            border-color: rgba(7, 141, 168, 0.25);
-            background: rgba(7, 141, 168, 0.08);
+            background: rgba(7, 141, 168, 0.09);
         }
 
         @media (max-width: 600px) {
@@ -336,8 +340,8 @@
             <a href="index.html" aria-current="page">หน้าหลัก</a>
             <a href="about.html">เกี่ยวกับเรา</a>
             <a href="CONTACT.html">ติดต่อเรา</a>
+            <button class="theme-toggle" type="button">☀ โหมดสว่าง</button>
         </nav>
-        <button class="theme-toggle" type="button">☀ โหมดสว่าง</button>
     </header>
 
     <section class="hero" id="home">
