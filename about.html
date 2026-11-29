@@ -936,7 +936,41 @@
             animation: clockColorFlow 5s linear infinite;
         }
 
-</style>
+
+        /* Remove remaining interaction animations and hover motion */
+        nav a,
+        .theme-toggle,
+        .button,
+        .back-home,
+        .card {
+            transition: none !important;
+        }
+
+        nav a:hover,
+        nav a[aria-current="page"]:hover,
+        .theme-toggle:hover,
+        .button:hover,
+        .back-home:hover,
+        .card:hover,
+        body.light-theme nav a:hover,
+        body.light-theme .theme-toggle:hover,
+        body.light-theme .card:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .card-zoom-panel,
+        .card-zoom-overlay,
+        .card-zoom-overlay.is-open .card-zoom-panel {
+            transition: none !important;
+        }
+
+        .card-zoom-panel,
+        .card-zoom-overlay.is-open .card-zoom-panel {
+            transform: none !important;
+        }
+
+    </style>
 </head>
 
 <body>
