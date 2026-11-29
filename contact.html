@@ -1153,21 +1153,30 @@
         }
 
         
-        /* Light theme: animated borders use cyan and blue */
-        body.light-theme .card::before,
+        /* Light theme: animated card borders use cyan-to-blue gradient */
+        body.light-theme .cards .card::before,
+        body.light-theme > .card::before,
         body.light-theme .card-zoom-panel::before {
             background: conic-gradient(
                 from var(--hizen-border-angle, 0deg),
                 transparent 0deg,
-                #12dfff 35deg,
-                #168bff 80deg,
-                #0755d9 120deg,
+                #12dfff 30deg,
+                #168bff 75deg,
+                #0755d9 115deg,
                 transparent 175deg,
-                transparent 250deg,
-                #168bff 300deg,
-                #12dfff 330deg,
+                transparent 245deg,
+                #0755d9 285deg,
+                #168bff 320deg,
+                #12dfff 345deg,
                 transparent 360deg
             ) !important;
+        }
+
+        /* Keep Discord and YouTube static cyan glow, including in light mode */
+        body.light-theme .cards > a > .card::before {
+            background: #19dfff !important;
+            animation: none !important;
+            filter: drop-shadow(0 0 5px rgba(25, 223, 255, 0.85));
         }
 
 </style>
