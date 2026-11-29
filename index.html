@@ -34,7 +34,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 9%;
+            padding: 18px 24px 18px 9%;
             background: rgba(8, 11, 10, 0.82);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(18px);
@@ -209,6 +209,7 @@
 
         @media (max-width: 600px) {
             header {
+                padding: 16px 5%;
                 flex-direction: column;
                 gap: 16px;
                 padding: 16px 5%;
@@ -574,13 +575,14 @@
             display: flex;
             flex: 1;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 16px;
             margin-left: 28px;
         }
 
         .live-clock {
             display: inline-flex;
+            margin-left: auto;
             align-items: center;
             gap: 9px;
             color: #12e3ff;
