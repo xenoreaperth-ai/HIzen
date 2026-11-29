@@ -966,7 +966,42 @@
             -webkit-text-fill-color: transparent;
             animation: clockColorFlow 5s linear infinite;
         }
-</style>
+
+        /* HIzen Star Burst click effect — subtle cyan, blue and silver */
+        .hizen-star-burst {
+            position: fixed;
+            z-index: 10001;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+        .hizen-star-burst span {
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--star-color, #12e3ff);
+            font: 600 13px/1 sans-serif;
+            text-shadow: 0 0 7px currentColor;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.45);
+            animation: hizenStarFly 480ms ease-out forwards;
+        }
+        .hizen-star-burst span:nth-child(2n) { font-size: 10px; }
+        @keyframes hizenStarFly {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(0deg); }
+            18% { opacity: .82; }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--star-x)), calc(-50% + var(--star-y))) scale(.85) rotate(65deg);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hizen-star-burst { display: none; }
+        }
+
+    </style>
 </head>
 
 <body>
@@ -1192,6 +1227,42 @@
 
             updateClock();
             setInterval(updateClock, 1000);
+        })();
+    </script>
+
+
+    <script>
+        (() => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            const colors = ["#12e3ff", "#168bff", "#8edfff", "#dcecff"];
+            const directions = [
+                [-17, -21], [0, -27], [19, -19], [27, 1],
+                [18, 20], [0, 26], [-19, 19], [-27, 0]
+            ];
+
+            document.addEventListener("click", (event) => {
+                const target = event.target.closest("button, .card, a.button, .back-home");
+                if (!target) return;
+
+                const burst = document.createElement("span");
+                burst.className = "hizen-star-burst";
+                burst.style.left = event.clientX + "px";
+                burst.style.top = event.clientY + "px";
+
+                directions.forEach(([x, y], index) => {
+                    const star = document.createElement("span");
+                    star.textContent = index % 3 === 0 ? "✧" : "✦";
+                    star.style.setProperty("--star-x", x + "px");
+                    star.style.setProperty("--star-y", y + "px");
+                    star.style.setProperty("--star-color", colors[index % colors.length]);
+                    star.style.animationDelay = (index % 2) * 18 + "ms";
+                    burst.appendChild(star);
+                });
+
+                document.body.appendChild(burst);
+                window.setTimeout(() => burst.remove(), 560);
+            });
         })();
     </script>
 
