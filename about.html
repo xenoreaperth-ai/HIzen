@@ -994,7 +994,40 @@
             background-image: none !important;
         }
 
-    </style>
+    
+        /* Cyan click ripple effect */
+        .hizen-click-ripple {
+            position: fixed;
+            z-index: 99999;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(18, 227, 255, 0.95);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.2);
+            box-shadow: 0 0 10px rgba(18, 190, 255, 0.35),
+                        inset 0 0 8px rgba(18, 190, 255, 0.18);
+            animation: hizenRippleWave 650ms cubic-bezier(0.15, 0.65, 0.3, 1) forwards;
+        }
+
+        @keyframes hizenRippleWave {
+            0% {
+                opacity: 0.9;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(5.5);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hizen-click-ripple {
+                animation-duration: 300ms;
+            }
+        }
+
+</style>
 </head>
 
 <body>
@@ -1204,5 +1237,23 @@
             setInterval(updateClock, 1000);
         })();
     </script>
+
+    <script>
+        (() => {
+            document.addEventListener("pointerdown", (event) => {
+                if (event.button !== 0) return;
+                const target = event.target.closest("a, button, [role='button'], .card");
+                if (!target) return;
+
+                const ripple = document.createElement("span");
+                ripple.className = "hizen-click-ripple";
+                ripple.style.left = event.clientX + "px";
+                ripple.style.top = event.clientY + "px";
+                document.body.appendChild(ripple);
+                ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+            }, true);
+        })();
+    </script>
+
 </body>
 </html>
