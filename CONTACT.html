@@ -617,6 +617,40 @@
             box-shadow: 0 0 8px rgba(7, 141, 168, 0.28);
         }
 
+        /* Infinite RGB gradient clock */
+        .live-clock {
+            color: #12e3ff;
+            background: linear-gradient(
+                90deg,
+                #ff3030,
+                #ff9d00,
+                #ffee00,
+                #39e65c,
+                #00d9ff,
+                #356bff,
+                #b84dff,
+                #ff3030
+            );
+            background-size: 300% auto;
+            background-position: 0% center;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: clockColorFlow 5s linear infinite;
+        }
+
+        .live-clock::before {
+            background: linear-gradient(135deg, #ff3030, #ffee00, #39e65c, #00d9ff, #356bff, #b84dff);
+            background-size: 300% 300%;
+            animation: clockRgbDot 3s linear infinite;
+            box-shadow: 0 0 9px rgba(0, 217, 255, 0.5);
+        }
+
+        @keyframes clockRgbDot {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
         @media (max-width: 600px) {
             .header-actions {
                 width: 100%;
