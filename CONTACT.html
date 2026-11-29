@@ -560,7 +560,67 @@
             }
         }
 
-    </style>
+    
+        /* Live clock beside the navigation, outside the glass tab */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .live-clock {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #a7b0b5;
+            font: 600 16px 'IBM Plex Sans Thai', sans-serif;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+        }
+
+        .live-clock::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            flex: 0 0 5px;
+            border-radius: 50%;
+            background: #12e3ff;
+            box-shadow: 0 0 9px rgba(18, 227, 255, 0.55);
+        }
+
+        body.light-theme .live-clock {
+            color: #52616b;
+        }
+
+        body.light-theme .live-clock::before {
+            background: #078da8;
+            box-shadow: 0 0 8px rgba(7, 141, 168, 0.28);
+        }
+
+        @media (max-width: 600px) {
+            .header-actions {
+                width: 100%;
+                gap: 9px;
+            }
+
+            .header-actions nav {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .live-clock {
+                gap: 6px;
+                font-size: 13px;
+            }
+
+            .live-clock::before {
+                width: 4px;
+                height: 4px;
+                flex-basis: 4px;
+            }
+        }
+</style>
 </head>
 
 <body>
@@ -568,12 +628,15 @@
     <header>
         <div class="logo">HIZEN.COM</div>
 
+        <div class="header-actions">
         <nav aria-label="เมนูหลัก">
             <a href="index.html">หน้าหลัก</a>
             <a href="about.html">เกี่ยวกับเรา</a>
             <a href="CONTACT.html" aria-current="page">ติดต่อเรา</a>
             <button class="theme-toggle" type="button">☀ โหมดสว่าง</button>
         </nav>
+            <div class="live-clock" role="timer" aria-label="เวลาปัจจุบันในประเทศไทย"></div>
+        </div>
     </header>
 
     <section class="hero">
@@ -742,6 +805,27 @@
             document.addEventListener("keydown", (event) => {
                 if (event.key === "Escape" && overlay.classList.contains("is-open")) close();
             });
+        })();
+    </script>
+
+
+    <script>
+        (() => {
+            const clock = document.querySelector(".live-clock");
+            if (!clock) return;
+
+            const updateClock = () => {
+                clock.textContent = new Intl.DateTimeFormat("th-TH", {
+                    timeZone: "Asia/Bangkok",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                }).format(new Date());
+            };
+
+            updateClock();
+            setInterval(updateClock, 1000);
         })();
     </script>
 
