@@ -1184,6 +1184,26 @@
             filter: drop-shadow(0 0 5px rgba(25, 223, 255, 0.85));
         }
 
+
+        /* FINAL OVERRIDE: identical cyan glow on all three home cards */
+        body .cards > a > .card,
+        body .cards > .card,
+        body .cards > a > .card:hover,
+        body .cards > .card:hover {
+            border-color: #19dfff !important;
+            box-shadow:
+                0 0 6px rgba(25, 223, 255, 0.55),
+                0 0 16px rgba(25, 223, 255, 0.28),
+                0 0 28px rgba(25, 223, 255, 0.16) !important;
+        }
+
+        body .cards > a > .card::before,
+        body .cards > .card::before {
+            background: #19dfff !important;
+            animation: none !important;
+            filter: drop-shadow(0 0 5px rgba(25, 223, 255, 0.85)) !important;
+        }
+
 </style>
 </head>
 
