@@ -821,6 +821,40 @@
             color: #1684e8;
         }
 
+
+        /* Infinite cyan-to-silver gradient for the live clock */
+        .live-clock {
+            color: #12e3ff;
+            background: linear-gradient(
+                110deg,
+                #12e3ff 0%,
+                #b9c4cc 22%,
+                #f2f5f7 38%,
+                #12e3ff 52%,
+                #aebbc5 72%,
+                #12e3ff 100%
+            );
+            background-size: 250% auto;
+            background-position: 0% center;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: clockColorFlow 4s linear infinite;
+            filter: drop-shadow(0 0 5px rgba(18, 227, 255, 0.12));
+        }
+
+        @keyframes clockColorFlow {
+            from { background-position: 0% center; }
+            to { background-position: 250% center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .live-clock {
+                animation: none;
+                background-position: 50% center;
+            }
+        }
+
 </style>
 </head>
 
