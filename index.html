@@ -872,6 +872,26 @@
             }
         }
 
+        /* Header logo: animated cyan-blue HIZEN, plain white .WAB */
+        .logo .logo-hizen {
+            display: inline-block;
+            color: #12e3ff;
+            background: linear-gradient(110deg, #12e3ff 0%, #168bff 22%, #0755d9 38%, #12e3ff 52%, #168bff 72%, #12e3ff 100%);
+            background-size: 250% auto;
+            background-position: 0% center;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: clockColorFlow 4s linear infinite;
+        }
+
+        .logo .logo-wab {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            background: none !important;
+            animation: none !important;
+        }
+
         /* WAB stays plain white in both dark and light themes */
         h1 span:not(.hizen-gradient) {
             color: #ffffff !important;
@@ -887,7 +907,7 @@
 <body>
 
     <header>
-        <div class="logo">HIZEN.WAB</div>
+        <div class="logo"><span class="logo-hizen">HIZEN</span><span class="logo-wab">.WAB</span></div>
 
         <div class="header-actions">
         <nav aria-label="เมนูหลัก">
