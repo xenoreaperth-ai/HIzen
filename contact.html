@@ -1152,7 +1152,25 @@
             z-index: 1;
         }
 
-        </style>
+        
+        /* Light theme: animated borders use cyan and blue */
+        body.light-theme .card::before,
+        body.light-theme .card-zoom-panel::before {
+            background: conic-gradient(
+                from var(--hizen-border-angle, 0deg),
+                transparent 0deg,
+                #12dfff 35deg,
+                #168bff 80deg,
+                #0755d9 120deg,
+                transparent 175deg,
+                transparent 250deg,
+                #168bff 300deg,
+                #12dfff 330deg,
+                transparent 360deg
+            ) !important;
+        }
+
+</style>
 </head>
 
 <body>
