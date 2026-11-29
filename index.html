@@ -1088,17 +1088,19 @@
 
 
 
-        /* Same moving RGB border on the expanded-card panel */
+        /* RGB cyan + silver orbit border for every expanded/zoomed card */
         .card-zoom-panel {
+            position: relative;
             isolation: isolate;
-            border: 1px solid transparent;
+            border: 2px solid transparent;
+            background-clip: padding-box;
         }
 
         .card-zoom-panel::before {
             content: "";
             position: absolute;
-            inset: -1px;
-            padding: 1.5px;
+            inset: 0;
+            padding: 2px;
             border-radius: inherit;
             background: conic-gradient(
                 from var(--hizen-border-angle, 0deg),
@@ -1123,7 +1125,8 @@
             position: relative;
             z-index: 1;
         }
-</style>
+
+        </style>
 </head>
 
 <body>
