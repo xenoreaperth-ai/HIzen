@@ -582,6 +582,12 @@
             };
 
             document.querySelectorAll(".cards .card").forEach((card) => {
+                // Cards with a real destination keep their normal link behavior.
+                const directLink = card.closest("a[href]");
+                if (directLink && directLink.getAttribute("href").trim()) {
+                    return;
+                }
+
                 card.setAttribute("tabindex", "0");
                 card.setAttribute("role", "button");
                 card.setAttribute("aria-label", "ขยาย " + (card.querySelector("h3")?.textContent || "การ์ด"));
