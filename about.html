@@ -727,7 +727,7 @@
             }
         }
 
-        /* Match the navigation colors to the supplied reference */
+        /* Navigation colors follow the selected site theme */
         header nav {
             background: rgba(10, 13, 12, 0.94) !important;
             border: 1px solid rgba(120, 130, 128, 0.22) !important;
@@ -755,20 +755,23 @@
             box-shadow: 0 3px 16px rgba(80, 220, 232, 0.22) !important;
         }
 
+        /* Light mode: white glass tab with dark text */
         body.light-theme header nav {
-            background: rgba(10, 13, 12, 0.94) !important;
-            border-color: rgba(120, 130, 128, 0.22) !important;
+            background: rgba(255, 255, 255, 0.94) !important;
+            border-color: rgba(35, 50, 55, 0.14) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                        0 8px 24px rgba(25, 45, 55, 0.10) !important;
         }
 
         body.light-theme header nav a,
         body.light-theme header nav .theme-toggle {
-            color: #aeb4b3 !important;
+            color: #4e595b !important;
         }
 
         body.light-theme header nav a:hover,
         body.light-theme header nav .theme-toggle:hover {
-            color: #e1e7e6 !important;
-            background: rgba(255, 255, 255, 0.055) !important;
+            color: #172326 !important;
+            background: rgba(0, 0, 0, 0.055) !important;
         }
 
         body.light-theme header nav a[aria-current="page"],
