@@ -281,9 +281,24 @@
 
         /* Keep the animated border running on external-link cards too */
         .cards > a > .card::before {
-            animation: hizenBorderOrbit 5s linear infinite !important;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                #19dfff 45deg,
+                #e8f3ff 90deg,
+                #9ba9bb 125deg,
+                transparent 175deg,
+                transparent 250deg,
+                #19dfff 300deg,
+                transparent 360deg
+            ) !important;
+            animation: hizenExternalBorderSpin 5s linear infinite !important;
             animation-play-state: running !important;
-            will-change: --hizen-border-angle;
+            transform-origin: center;
+        }
+
+        @keyframes hizenExternalBorderSpin {
+            to { transform: rotate(360deg); }
         }
 
         .card h3 {
