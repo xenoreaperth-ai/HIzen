@@ -1112,6 +1112,43 @@
             }
         }
 
+
+
+        /* Same moving RGB border on the expanded-card panel */
+        .card-zoom-panel {
+            isolation: isolate;
+            border: 1px solid transparent;
+        }
+
+        .card-zoom-panel::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            padding: 1.5px;
+            border-radius: inherit;
+            background: conic-gradient(
+                from var(--hizen-border-angle, 0deg),
+                transparent 0deg,
+                #19dfff 45deg,
+                #e8f3ff 90deg,
+                #9ba9bb 125deg,
+                transparent 175deg,
+                transparent 250deg,
+                #19dfff 300deg,
+                transparent 360deg
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: hizenBorderOrbit 5s linear infinite;
+            z-index: 0;
+        }
+
+        .card-zoom-panel > * {
+            position: relative;
+            z-index: 1;
+        }
 </style>
 </head>
 
