@@ -684,6 +684,51 @@
                 flex-basis: 4px;
             }
         }
+
+        /* Place the glass navigation directly beside the clock as one right-aligned group */
+        .header-actions {
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .header-actions nav {
+            width: auto;
+            flex: 0 1 auto;
+        }
+
+        .header-actions .live-clock {
+            margin-left: 0;
+            flex: 0 0 auto;
+        }
+
+        @media (max-width: 600px) {
+            .header-actions {
+                justify-content: flex-end;
+                gap: 8px;
+            }
+
+            .header-actions nav {
+                width: auto;
+                flex: 0 1 auto;
+            }
+
+            .header-actions nav a {
+                flex: 0 1 auto;
+                padding: 8px 9px;
+                font-size: 12px;
+            }
+
+            .header-actions .theme-toggle {
+                flex: 0 1 auto;
+                padding: 8px 7px;
+                font-size: 11px;
+            }
+
+            .header-actions .live-clock {
+                margin-left: 0;
+                font-size: 11px;
+            }
+        }
 </style>
 </head>
 
