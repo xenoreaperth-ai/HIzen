@@ -238,7 +238,7 @@
             padding: 1.5px;
             border-radius: inherit;
             background: conic-gradient(
-                from 0deg,
+                from var(--hizen-border-angle, 0deg),
                 transparent 0deg,
                 #19dfff 45deg,
                 #e8f3ff 90deg,
@@ -252,13 +252,8 @@
             -webkit-mask-composite: xor;
             mask-composite: exclude;
             pointer-events: none;
-            transform-origin: center;
-            animation: hizenCardBorderSpin 5s linear infinite;
+            animation: hizenBorderOrbit 5s linear infinite;
             z-index: 0;
-        }
-
-        @keyframes hizenCardBorderSpin {
-            to { transform: rotate(360deg); }
         }
 
         .card > * {
