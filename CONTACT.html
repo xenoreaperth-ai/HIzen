@@ -331,6 +331,116 @@
     
 
 
+    
+        /* Full-screen card expansion */
+        .card {
+            cursor: pointer;
+        }
+
+        .card-zoom-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+        }
+
+        .card-zoom-overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .card-zoom-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: clamp(32px, 8vw, 110px);
+            overflow: auto;
+            border: 1px solid #12e3ff;
+            border-radius: 34px;
+            background: #050708;
+            box-shadow: 0 0 55px rgba(18, 227, 255, 0.12);
+            transform: scale(0.92);
+            transition: transform 0.32s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .card-zoom-overlay.is-open .card-zoom-panel {
+            transform: scale(1);
+        }
+
+        .card-zoom-panel h3 {
+            color: #12e3ff;
+            font-size: clamp(30px, 6vw, 64px);
+            margin: 0 0 22px;
+        }
+
+        .card-zoom-panel p {
+            color: #999;
+            font-size: clamp(18px, 2.5vw, 28px);
+            line-height: 1.8;
+        }
+
+        .card-zoom-close {
+            position: absolute;
+            top: 22px;
+            right: 26px;
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(18, 227, 255, 0.45);
+            border-radius: 50%;
+            color: #12e3ff;
+            background: rgba(18, 227, 255, 0.08);
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        .card-zoom-link {
+            display: inline-flex;
+            align-self: flex-start;
+            margin-top: 24px;
+            padding: 14px 24px;
+            border-radius: 999px;
+            color: #061014;
+            background: #12e3ff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        body.light-theme .card-zoom-panel {
+            background: #f8fcfd;
+            border-color: #078da8;
+        }
+
+        body.light-theme .card-zoom-panel h3 {
+            color: #078da8;
+        }
+
+        body.light-theme .card-zoom-panel p {
+            color: #52616b;
+        }
+
+        @media (max-width: 600px) {
+            .card-zoom-overlay {
+                padding: 10px;
+            }
+
+            .card-zoom-panel {
+                border-radius: 22px;
+                padding: 60px 24px 28px;
+            }
+        }
+
     </style>
 </head>
 
@@ -438,6 +548,77 @@
 
 
 
+
+
+    <script>
+        (() => {
+            const overlay = document.createElement("div");
+            overlay.className = "card-zoom-overlay";
+            overlay.setAttribute("role", "dialog");
+            overlay.setAttribute("aria-modal", "true");
+            overlay.setAttribute("aria-label", "ขยายการ์ด");
+            overlay.innerHTML = '<div class="card-zoom-panel"><button class="card-zoom-close" type="button" aria-label="ปิด">×</button><div class="card-zoom-content"></div></div>';
+            document.body.appendChild(overlay);
+
+            const panel = overlay.querySelector(".card-zoom-panel");
+            const content = overlay.querySelector(".card-zoom-content");
+            const closeButton = overlay.querySelector(".card-zoom-close");
+            let previousOverflow = "";
+
+            const close = () => {
+                overlay.classList.remove("is-open");
+                document.body.style.overflow = previousOverflow;
+                content.innerHTML = "";
+            };
+
+            document.querySelectorAll(".cards .card").forEach((card) => {
+                card.setAttribute("tabindex", "0");
+                card.setAttribute("role", "button");
+                card.setAttribute("aria-label", "ขยาย " + (card.querySelector("h3")?.textContent || "การ์ด"));
+
+                const open = (event) => {
+                    event.preventDefault();
+                    const link = card.closest("a");
+                    const title = card.querySelector("h3")?.textContent || "";
+                    const description = card.querySelector("p")?.innerHTML || "";
+                    content.innerHTML = "";
+                    const heading = document.createElement("h3");
+                    heading.textContent = title;
+                    const paragraph = document.createElement("p");
+                    paragraph.innerHTML = description;
+                    content.append(heading, paragraph);
+
+                    if (link?.href && link.getAttribute("href") && link.getAttribute("href") !== window.location.href) {
+                        const action = document.createElement("a");
+                        action.className = "card-zoom-link";
+                        action.href = link.href;
+                        action.target = link.target || "_self";
+                        action.rel = "noopener noreferrer";
+                        action.textContent = "เปิด " + title;
+                        content.appendChild(action);
+                    }
+
+                    previousOverflow = document.body.style.overflow;
+                    document.body.style.overflow = "hidden";
+                    overlay.classList.add("is-open");
+                    closeButton.focus();
+                };
+
+                card.addEventListener("click", open);
+                card.addEventListener("keydown", (event) => {
+                    if (event.key === "Enter" || event.key === " ") open(event);
+                });
+            });
+
+            closeButton.addEventListener("click", close);
+            overlay.addEventListener("click", (event) => {
+                if (event.target === overlay) close();
+            });
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && overlay.classList.contains("is-open")) close();
+            });
+        })();
+    </script>
 
 </body>
 </html>
