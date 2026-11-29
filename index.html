@@ -279,26 +279,18 @@
             .card::before { animation-duration: 18s; }
         }
 
-        /* Keep the animated border running on external-link cards too */
-        .cards > a > .card::before {
-            background: conic-gradient(
-                from 0deg,
-                transparent 0deg,
-                #19dfff 45deg,
-                #e8f3ff 90deg,
-                #9ba9bb 125deg,
-                transparent 175deg,
-                transparent 250deg,
-                #19dfff 300deg,
-                transparent 360deg
-            ) !important;
-            animation: hizenExternalBorderSpin 5s linear infinite !important;
-            animation-play-state: running !important;
-            transform-origin: center;
+        /* Static cyan glow only for Discord and YouTube cards */
+        .cards > a > .card {
+            border-color: #19dfff;
+            box-shadow:
+                0 0 6px rgba(25, 223, 255, 0.55),
+                0 0 16px rgba(25, 223, 255, 0.28);
         }
 
-        @keyframes hizenExternalBorderSpin {
-            to { transform: rotate(360deg); }
+        .cards > a > .card::before {
+            background: #19dfff !important;
+            animation: none !important;
+            filter: drop-shadow(0 0 5px rgba(25, 223, 255, 0.85));
         }
 
         .card h3 {
