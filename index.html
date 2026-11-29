@@ -635,6 +635,55 @@
                 flex-basis: 4px;
             }
         }
+
+        /* Keep the clock visible beside the glass tab on narrow screens */
+        @media (max-width: 600px) {
+            .header-actions {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                gap: 7px;
+            }
+
+            .header-actions nav {
+                flex: 1 1 auto;
+                width: auto;
+                min-width: 0;
+                gap: 1px;
+                padding: 4px;
+            }
+
+            .header-actions nav a {
+                flex: 1 1 0;
+                min-width: 0;
+                padding: 8px 5px;
+                font-size: 12px;
+            }
+
+            .header-actions .theme-toggle {
+                flex: 1 1 0;
+                min-width: 0;
+                padding: 8px 4px;
+                gap: 3px;
+                font-size: 11px;
+            }
+
+            .live-clock {
+                flex: 0 0 auto;
+                margin-left: 0;
+                gap: 4px;
+                font-size: 11px;
+                letter-spacing: 0;
+            }
+
+            .live-clock::before {
+                width: 4px;
+                height: 4px;
+                flex-basis: 4px;
+            }
+        }
 </style>
 </head>
 
