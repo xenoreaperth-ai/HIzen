@@ -134,6 +134,15 @@
             color: #12e3ff;
         }
 
+        /* Keep WAB in its original plain white color */
+        h1 span:not(.hizen-gradient) {
+            color: #ffffff;
+            -webkit-text-fill-color: #ffffff;
+            background: none;
+            animation: none;
+            filter: none;
+        }
+
         /* Animated cyan-to-blue gradient for HIZEN only */
         h1 .hizen-gradient {
             color: #12e3ff;
