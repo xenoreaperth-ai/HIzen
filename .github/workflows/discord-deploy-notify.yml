@@ -1,0 +1,65 @@
+name: Discord deployment notification
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  notify-discord:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send production deployment notification
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SITE_URL: https://hizenmg.vercel.app/
+          DEPLOY_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url || 'https://hizenmg.vercel.app/' }}
+          COMMIT_SHA: ${{ github.event.deployment.sha }}
+          COMMIT_MESSAGE: ${{ github.event.deployment.description || 'Production deployment completed' }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "DISCORD_WEBHOOK_URL secret is not configured."
+            exit 1
+          fi
+
+          SHORT_SHA="${COMMIT_SHA:0:7}"
+          PAYLOAD=$(jq -n \
+            --arg title "HIZEN อัปเดตเว็บไซต์สำเร็จ" \
+            --arg description "$COMMIT_MESSAGE" \
+            --arg repository "$REPOSITORY" \
+            --arg commit "$SHORT_SHA" \
+            --arg site "$SITE_URL" \
+            --arg deployment "$DEPLOY_URL" \
+            '{
+              username: "HIZEN Update Bot",
+              embeds: [{
+                title: $title,
+                description: $description,
+                color: 1894399,
+                fields: [
+                  {name: "Repository", value: $repository, inline: true},
+                  {name: "Commit", value: $commit, inline: true},
+                  {name: "สถานะ", value: "Production deployment สำเร็จ", inline: false}
+                ],
+                url: $deployment,
+                footer: {text: "HIZEN • Vercel Deployment"},
+                timestamp: (now | todate)
+              }],
+              components: [{
+                type: 1,
+                components: [
+                  {type: 2, style: 5, label: "เปิดเว็บไซต์", url: $site},
+                  {type: 2, style: 5, label: "ดู Deployment", url: $deployment}
+                ]
+              }]
+            }')
+
+          curl --fail-with-body --silent --show-error \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            "$DISCORD_WEBHOOK_URL"
