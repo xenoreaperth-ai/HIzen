@@ -1180,23 +1180,17 @@
         }
 
 
-        /* HIzen: cyan neon outline for the active pill navigation item */
+        /* HIzen: neon outline only — preserve original text and pill fill */
         nav a[aria-current="page"] {
-            color: #12e3ff !important;
-            -webkit-text-fill-color: #12e3ff !important;
-            background: rgba(18, 227, 255, 0.055) !important;
             border: 1px solid rgba(18, 227, 255, 0.95) !important;
             box-shadow:
                 0 0 5px rgba(18, 227, 255, 0.85),
                 0 0 14px rgba(18, 227, 255, 0.62),
                 0 0 28px rgba(18, 150, 255, 0.38),
                 inset 0 0 10px rgba(18, 227, 255, 0.12) !important;
-            text-shadow: 0 0 8px rgba(18, 227, 255, 0.65);
         }
 
         nav a[aria-current="page"]:hover {
-            color: #8ff7ff !important;
-            background: rgba(18, 227, 255, 0.10) !important;
             border-color: #8ff7ff !important;
             box-shadow:
                 0 0 7px rgba(18, 227, 255, 0.95),
@@ -1206,15 +1200,11 @@
         }
 
         body.light-theme nav a[aria-current="page"] {
-            color: #067f98 !important;
-            -webkit-text-fill-color: #067f98 !important;
-            background: rgba(18, 227, 255, 0.08) !important;
             border-color: #12bcd6 !important;
             box-shadow:
                 0 0 5px rgba(18, 188, 214, 0.65),
                 0 0 15px rgba(18, 188, 214, 0.42),
                 inset 0 0 9px rgba(18, 188, 214, 0.10) !important;
-            text-shadow: 0 0 7px rgba(18, 188, 214, 0.30);
         }
 
 </style>
