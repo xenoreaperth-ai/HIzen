@@ -2,6 +2,7 @@ name: Discord deployment notification
 
 on:
   deployment_status:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -58,6 +59,36 @@ jobs:
                 ]
               }]
             }')
+
+          curl --fail-with-body --silent --show-error \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            "$DISCORD_WEBHOOK_URL"
+
+
+  test-discord-webhook:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send a test message to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "DISCORD_WEBHOOK_URL secret is not configured."
+            exit 1
+          fi
+
+          PAYLOAD=$(jq -n '{
+            username: "HIZEN Update Bot",
+            embeds: [{
+              title: "HIZEN — ทดสอบระบบแจ้งเตือน",
+              description: "ข้อความทดสอบจาก GitHub Actions ส่งสำเร็จ",
+              color: 1894399,
+              footer: {text: "HIZEN • Discord Webhook Test"},
+              timestamp: (now | todate)
+            }]
+          }')
 
           curl --fail-with-body --silent --show-error \
             -H "Content-Type: application/json" \
