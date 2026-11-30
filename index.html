@@ -1204,6 +1204,25 @@
             filter: drop-shadow(0 0 5px rgba(25, 223, 255, 0.85)) !important;
         }
 
+
+        /* Light theme: COMMUNITY card gets a cyan neon glow */
+        body.light-theme .cards > .card,
+        body.light-theme .cards > .card:hover {
+            border-color: #19dfff !important;
+            box-shadow:
+                0 0 7px rgba(25, 223, 255, 0.72),
+                0 0 18px rgba(25, 223, 255, 0.42),
+                0 0 32px rgba(25, 223, 255, 0.24) !important;
+        }
+
+        body.light-theme .cards > .card::before {
+            background: #19dfff !important;
+            animation: none !important;
+            filter:
+                drop-shadow(0 0 5px rgba(25, 223, 255, 0.95))
+                drop-shadow(0 0 12px rgba(25, 223, 255, 0.55)) !important;
+        }
+
 </style>
 </head>
 
