@@ -1211,6 +1211,18 @@
             box-sizing: border-box;
         }
 
+
+        
+        /* Refine card corners consistently across all pages */
+        .cards .card {
+            border-radius: 28px !important;
+        }
+
+        .cards .card::before {
+            inset: 0 !important;
+            border-radius: inherit !important;
+        }
+
 </style>
 </head>
 
