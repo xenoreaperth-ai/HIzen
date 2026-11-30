@@ -1223,6 +1223,29 @@
             border-radius: inherit !important;
         }
 
+
+        
+        /* FINAL CARD EDGE FIX: use one real border so every corner matches */
+        .cards .card {
+            box-sizing: border-box !important;
+            border: 1.5px solid #19dfff !important;
+            border-radius: 28px !important;
+            box-shadow:
+                0 0 6px rgba(25, 223, 255, 0.55),
+                0 0 16px rgba(25, 223, 255, 0.28),
+                0 0 28px rgba(25, 223, 255, 0.16) !important;
+            overflow: hidden;
+        }
+
+        .cards .card::before {
+            display: none !important;
+            content: none !important;
+        }
+
+        body.light-theme .cards .card {
+            border-color: #19dfff !important;
+        }
+
 </style>
 </head>
 
