@@ -1331,6 +1331,24 @@
             }
         }
 
+
+        /* Remove the white pill look from the back-to-home button */
+        .back-home,
+        body.light-theme .back-home {
+            background: #080b0a !important;
+            color: #12e3ff !important;
+            border: 1px solid rgba(18, 227, 255, 0.55) !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.04) !important;
+        }
+
+        .back-home:hover,
+        body.light-theme .back-home:hover {
+            background: #050707 !important;
+            color: #ffffff !important;
+            border-color: #12e3ff !important;
+            box-shadow: 0 0 18px rgba(18, 227, 255, 0.28) !important;
+        }
+
 </style>
 </head>
 
