@@ -1271,6 +1271,27 @@
             }
         }
 
+
+        /* Keep navigation bar width identical when the theme label changes */
+        header .header-actions nav .theme-toggle {
+            width: 112px !important;
+            min-width: 112px !important;
+            max-width: 112px !important;
+            flex: 0 0 112px !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            text-align: center !important;
+        }
+
+        @media (max-width: 600px) {
+            header .header-actions nav .theme-toggle {
+                width: 88px !important;
+                min-width: 88px !important;
+                max-width: 88px !important;
+                flex: 0 0 88px !important;
+            }
+        }
+
 </style>
 </head>
 
