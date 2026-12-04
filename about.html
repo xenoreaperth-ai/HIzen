@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIzen.Wab</title>
+    <script>
+        (() => {
+            try {
+                const saved = localStorage.getItem("hizen-theme");
+                const prefersLight =
+                    window.matchMedia &&
+                    window.matchMedia("(prefers-color-scheme: light)").matches;
+                if ((saved || (prefersLight ? "light" : "dark")) === "light") {
+                    document.documentElement.classList.add("light-theme");
+                }
+            } catch (_) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><span class="logo-hizen">HIZEN</span><span class="logo-wab">.WAB</span></div>
+
+        <div class="header-actions">
+            <nav aria-label="เมนูหลัก">
+                <a href="index.html">หน้าหลัก</a>
+                <a href="about.html" aria-current="page">เกี่ยวกับเรา</a>
+                <a href="contact.html">ติดต่อเรา</a>
+                <button class="theme-toggle" type="button">☀ โหมดสว่าง</button>
+            </nav>
+            <div class="live-clock" role="timer" aria-label="เวลาปัจจุบันในประเทศไทย"></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="tag">HISTORY AND BACKGROUND</div>
+
+        <h1>
+            <span class="page-title-gradient">ABOUT</span><br>
+            <span class="page-title-solid">ME</span>
+        </h1>
+
+        <p class="description">
+            ยินดีต้อนรับสู่หน้าเกี่ยวกับเรา!
+            มาทำความรู้จักกับ HIZEN
+            และพื้นที่เล็ก ๆ ของเราให้มากขึ้น
+        </p>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">
+            ABOUT <span>HIZEN</span>
+        </h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>WHO AM I ?</h3>
+                <p>
+                    สวัสดี! ผมคือ HIZEN
+                    ยินดีที่ได้รู้จักทุกคน
+                    ขอบคุณที่เข้ามาเยี่ยมชมเว็บไซต์ของเรา
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>MY INTEREST</h3>
+                <p>
+                    ชื่นชอบเกม เทคโนโลยี
+                    และการสร้างสรรค์สิ่งใหม่ ๆ
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>COMMUNITY</h3>
+                <p>
+                    พื้นที่สำหรับพบปะ พูดคุย
+                    และแบ่งปันความสนุกไปด้วยกัน
+                </p>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-home">
+            ← กลับหน้าหลัก
+        </a>
+    </section>
+
+    <footer>
+        © 2026 HIZEN.COM ALL RIGHTS RESERVED.
+    </footer>
+</body>
+</html>
