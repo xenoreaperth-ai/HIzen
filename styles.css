@@ -887,3 +887,151 @@ html.light-theme .card-zoom-panel::before {
         animation-duration: 300ms;
     }
 }
+
+
+/* Smooth floating pill header on scroll */
+header {
+    width: 100%;
+    margin: 0 auto;
+    transform: translateY(0);
+    transform-origin: top center;
+    transition:
+        width 850ms cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 850ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 850ms cubic-bezier(0.22, 1, 0.36, 1),
+        margin 850ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 850ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 850ms ease,
+        background-color 600ms ease,
+        border-color 600ms ease;
+}
+
+header .logo,
+header .header-actions,
+header .header-actions nav,
+header .live-clock {
+    transition:
+        font-size 750ms cubic-bezier(0.22, 1, 0.36, 1),
+        gap 750ms cubic-bezier(0.22, 1, 0.36, 1),
+        margin 750ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 750ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header.is-compact {
+    top: 0;
+    width: min(780px, calc(100% - 32px));
+    max-width: 780px;
+    margin: 10px auto 0;
+    padding: 8px 16px;
+    flex-direction: row;
+    gap: 12px;
+    transform: translateY(8px);
+    border: 1px solid var(--nav-border);
+    border-radius: 999px;
+    background: var(--nav-bg);
+    box-shadow: var(--nav-shadow), 0 12px 34px rgba(0, 0, 0, 0.18);
+}
+
+header.is-compact .logo {
+    font-size: 17px;
+}
+
+header.is-compact .header-actions {
+    flex: 0 1 auto;
+    width: auto;
+    margin: 0 0 0 auto;
+    gap: 10px;
+}
+
+header.is-compact .header-actions nav {
+    height: 44px;
+    padding: 3px;
+    gap: 2px;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+header.is-compact .header-actions nav a,
+header.is-compact .header-actions nav .theme-toggle {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 13px;
+}
+
+header.is-compact .header-actions nav .theme-toggle {
+    width: 100px;
+}
+
+header.is-compact .live-clock {
+    gap: 6px;
+    font-size: 13px;
+}
+
+@media (max-width: 880px) {
+    header.is-compact {
+        flex-direction: row;
+        width: min(780px, calc(100% - 24px));
+        padding: 7px 12px;
+    }
+
+    header.is-compact .header-actions {
+        width: auto;
+        margin: 0 0 0 auto;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+    }
+}
+
+@media (max-width: 600px) {
+    header.is-compact {
+        width: calc(100% - 16px);
+        max-width: 520px;
+        padding: 6px 8px;
+        gap: 4px;
+    }
+
+    header.is-compact .logo,
+    header.is-compact .live-clock {
+        display: none;
+    }
+
+    header.is-compact .header-actions {
+        flex: 1 1 auto;
+        width: 100%;
+        margin: 0;
+        justify-content: center;
+    }
+
+    header.is-compact .header-actions nav {
+        width: 100%;
+        max-width: 100%;
+        height: 42px;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) clamp(68px, 20vw, 84px);
+    }
+
+    header.is-compact .header-actions nav a,
+    header.is-compact .header-actions nav .theme-toggle {
+        height: 34px;
+        padding: 0 3px;
+        font-size: clamp(10px, 2.8vw, 12px);
+    }
+
+    header.is-compact .header-actions nav .theme-toggle {
+        width: clamp(68px, 20vw, 84px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header,
+    header .logo,
+    header .header-actions,
+    header .header-actions nav,
+    header .live-clock {
+        transition: none;
+    }
+}
