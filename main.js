@@ -5,10 +5,37 @@
     // Smoothly compact the site header into a floating pill while scrolling.
     const siteHeader = document.querySelector("body > header");
     if (siteHeader) {
+        let lastScrollY = window.scrollY;
+        let scrollTicking = false;
+        const mobileHeader = window.matchMedia("(max-width: 600px)");
+
         const updateHeaderState = () => {
-            siteHeader.classList.toggle("is-compact", window.scrollY > 56);
+            const currentY = window.scrollY;
+            siteHeader.classList.toggle("is-compact", currentY > 56);
+
+            if (mobileHeader.matches) {
+                const delta = currentY - lastScrollY;
+                if (currentY < 36) {
+                    siteHeader.classList.remove("is-slide-hidden");
+                } else if (delta > 5) {
+                    siteHeader.classList.add("is-slide-hidden");
+                } else if (delta < -5) {
+                    siteHeader.classList.remove("is-slide-hidden");
+                }
+            } else {
+                siteHeader.classList.remove("is-slide-hidden");
+            }
+
+            lastScrollY = currentY;
+            scrollTicking = false;
         };
-        window.addEventListener("scroll", updateHeaderState, { passive: true });
+
+        window.addEventListener("scroll", () => {
+            if (!scrollTicking) {
+                window.requestAnimationFrame(updateHeaderState);
+                scrollTicking = true;
+            }
+        }, { passive: true });
         updateHeaderState();
     }
 
