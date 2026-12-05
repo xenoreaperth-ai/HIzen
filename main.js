@@ -11,7 +11,7 @@
 
         const updateHeaderState = () => {
             const currentY = window.scrollY;
-            siteHeader.classList.toggle("is-compact", currentY > 56);
+            siteHeader.classList.toggle("is-compact", currentY > 48);
 
             if (mobileHeader.matches) {
                 const delta = currentY - lastScrollY;
