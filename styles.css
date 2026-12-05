@@ -90,6 +90,32 @@ body {
     background: var(--bg-page);
     color: var(--text-main);
     font-family: 'Anuphan', sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Thai typography: consistent rounded, clear weights across every page */
+:where(body, button, input, textarea, select) {
+    font-family: 'Anuphan', sans-serif;
+}
+
+:where(p, li, label, small, .description, .card p) {
+    font-weight: 400;
+    letter-spacing: -0.12px;
+    line-height: 1.8;
+}
+
+:where(h1, h2, h3, h4, .logo, .back-home, .card-zoom-link) {
+    font-family: 'Anuphan', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+
+:where(button, nav a, .theme-toggle) {
+    font-family: 'Anuphan', sans-serif;
+    font-weight: 600;
 }
 
 a:focus-visible,
@@ -361,7 +387,7 @@ html.light-theme .page-title-solid {
 }
 
 .section-title {
-    font-family: 'Orbitron', 'Anuphan', sans-serif;
+    font-family: 'Anuphan', sans-serif;
     font-size: 28px;
     margin-bottom: 30px;
 }
