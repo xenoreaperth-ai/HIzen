@@ -1326,3 +1326,25 @@ header.is-compact .header-actions nav {
         transition: none;
     }
 }
+
+
+/* Mobile header shape: rectangular at the top, clean pill while scrolling. */
+@media (max-width: 600px) {
+    body > header {
+        border-radius: 14px;
+        overflow: visible;
+    }
+
+    body > header.is-compact {
+        border-radius: 999px;
+        border: 1px solid var(--nav-border);
+        overflow: hidden;
+    }
+
+    body > header.is-compact .header-actions nav {
+        border: 0;
+        border-radius: 999px;
+        box-shadow: none;
+        background: transparent;
+    }
+}
