@@ -2,6 +2,17 @@
     const THEME_KEY = "hizen-theme";
     const root = document.documentElement;
 
+    // Smoothly compact the site header into a floating pill while scrolling.
+    const siteHeader = document.querySelector("body > header");
+    if (siteHeader) {
+        const updateHeaderState = () => {
+            siteHeader.classList.toggle("is-compact", window.scrollY > 56);
+        };
+        window.addEventListener("scroll", updateHeaderState, { passive: true });
+        updateHeaderState();
+    }
+
+
     const getSafeTheme = () => {
         try {
             return localStorage.getItem(THEME_KEY);
